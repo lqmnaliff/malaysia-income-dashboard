@@ -1,7 +1,7 @@
 # Real Median Income and Socioeconomic Indicators in Malaysia
 
 A one-page Power BI dashboard about household income, inflation and poverty in Malaysia.
-It was made for a competition by a group of 4.
+It was made for the **Malaysia Data Innovation Talent x DOSM Datathon 2025** by Mavericks UTM, a team of 4.
 
 ![Dashboard screenshot](images/dashboard.png)
 
@@ -43,9 +43,26 @@ The dashboard also uses these tables, which are **not** in the `data` folder:
 
 1. Chose the datasets from OpenDOSM.
 2. Loaded them into Power BI.
-3. Used CPI data to turn nominal income into real income.
-4. Grouped income into three resilience levels (Resilient, Moderate, Vulnerable) using a Poverty Line Index.
-5. Built one page with cards, charts, a map and a state selector.
+3. Checked the data for missing values and duplicates, and made the state names consistent.
+4. Used the Consumer Price Index (CPI) to turn nominal income into real income.
+5. Grouped household income into three resilience levels.
+6. Built one page with cards, charts, a map and a state selector.
+
+**Real income formula**
+
+> Real income = Nominal income ÷ CPI × 100
+
+The CPI is set at 100 for the year 2010, so real income is shown in 2010 prices.
+
+**Resilience levels**
+
+| Level | Rule |
+|---|---|
+| Vulnerable | Income below the state's Poverty Line Income (PLI) |
+| Moderate | Income between the PLI and the state's median income |
+| Resilient | Income above the state's median income |
+
+Example: for Johor, the PLI used was RM2,589 and the 2022 median income was RM6,879.
 
 ## Results
 
@@ -78,10 +95,10 @@ What the data shows:
 
 ## Limitations
 
-- The dashboard shows past data only. It does not predict the future.
+- The dashboard shows past data only. It does not predict the future. The team's entry also had a separate web app called MYKos, which estimated living costs five years ahead. The app is not included here.
 - The cards show 2022 data. The charts over time cover 2012 to 2022, but not every year has income data.
 - The map is titled "CPI Indicator by States", but its colours are based on the inflation rate.
-- The ring chart shows the **highest income** in each resilience group. It does not show how many households are in each group.
+- The ring chart shows the **highest income** in each resilience group for the selected state. It does not show how many households are in each group.
 - Some source tables are not in the `data` folder, so refreshing the data in Power BI may not work.
 
 ## My role
@@ -93,6 +110,6 @@ I am Muhammad Luqman Aliff bin Khairul Fauzi. In this project, I:
 
 ## Credit
 
-This was a group project by 4 people. The other three members wrote the competition report, which is not included here.
+This was a group project by 4 people. The other three members wrote the competition report, and one of them also built the MYKos web app. The report and the app are not included here.
 
 Data source: OpenDOSM, Department of Statistics Malaysia.
